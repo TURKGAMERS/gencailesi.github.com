@@ -116,7 +116,11 @@ export const encryptVaultData = async (entries: PasswordEntry[]): Promise<string
       const key = await deriveStorageKey(salt);
       const iv = getRandomBytes(12);
       const encoded = new TextEncoder().encode(json);
-      const cipher = await window.crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, encoded);
+      const cipher = await window.crypto.subtle.encrypt(
+        { name: "AES-GCM", iv: iv as BufferSource },
+        key,
+        encoded as BufferSource,
+      );
       return JSON.stringify({
         alg: "AES-GCM",
         iv: uint8ToBase64(iv),
@@ -138,7 +142,11 @@ export const decryptVaultData = async (raw: string): Promise<PasswordEntry[]> =>
       const key = await deriveStorageKey(salt);
       const iv = base64ToUint8(parsed.iv);
       const data = base64ToUint8(parsed.data);
-      const decrypted = await window.crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, data);
+      const decrypted = await window.crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: iv as BufferSource },
+        key,
+        data as BufferSource,
+      );
       return JSON.parse(new TextDecoder().decode(decrypted));
     }
     if (parsed.alg === "OBF") {
@@ -163,7 +171,7 @@ const deriveSyncKey = async (passphrase: string, salt: Uint8Array): Promise<Cryp
     ["deriveKey"],
   );
   return window.crypto.subtle.deriveKey(
-    { name: "PBKDF2", salt, iterations: 100000, hash: "SHA-256" },
+    { name: "PBKDF2", salt: salt as BufferSource, iterations: 100000, hash: "SHA-256" },
     keyMaterial,
     { name: "AES-GCM", length: 256 },
     false,
@@ -179,7 +187,11 @@ export const encryptWithPassphrase = async (plainObj: unknown, passphrase: strin
   const iv = getRandomBytes(12);
   const key = await deriveSyncKey(passphrase, salt);
   const encoded = new TextEncoder().encode(JSON.stringify(plainObj));
-  const cipher = await window.crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, encoded);
+  const cipher = await window.crypto.subtle.encrypt(
+    { name: "AES-GCM", iv: iv as BufferSource },
+    key,
+    encoded as BufferSource,
+  );
   return JSON.stringify({
     format: "GENC_SYNC_AES256_V1",
     salt: uint8ToBase64(salt),
@@ -200,7 +212,11 @@ export const decryptWithPassphrase = async <T,>(envelopeJson: string, passphrase
   const iv = base64ToUint8(parsed.iv);
   const data = base64ToUint8(parsed.data);
   const key = await deriveSyncKey(passphrase, salt);
-  const decrypted = await window.crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, data);
+  const decrypted = await window.crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: iv as BufferSource },
+    key,
+    data as BufferSource,
+  );
   return JSON.parse(new TextDecoder().decode(decrypted)) as T;
 };
 

@@ -1,6 +1,10 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import path from "path";
+import path from "node:path";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   base: "./",
@@ -21,13 +25,14 @@ export default defineConfig({
           next();
         });
       },
-      generateBundle(_options, bundle) {
-        const htmlChunk = bundle["Html/index.html"];
-        if (htmlChunk && htmlChunk.type === "asset") {
-          htmlChunk.fileName = "index.html";
-          if (typeof htmlChunk.source === "string") {
-            htmlChunk.source = htmlChunk.source.replace(/(href|src)="\.\.\//g, '$1="./');
-          }
+      closeBundle() {
+        const builtHtml = path.resolve(__dirname, "../dist/Html/index.html");
+        const targetHtml = path.resolve(__dirname, "../dist/index.html");
+        if (fs.existsSync(builtHtml)) {
+          let html = fs.readFileSync(builtHtml, "utf-8");
+          html = html.replace(/(href|src)="\.\.\//g, '$1="./');
+          fs.writeFileSync(targetHtml, html, "utf-8");
+          fs.rmSync(path.resolve(__dirname, "../dist/Html"), { recursive: true, force: true });
         }
       },
     },

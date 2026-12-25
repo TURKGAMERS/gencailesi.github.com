@@ -150,6 +150,15 @@ export default function App() {
   const toastTimerRef = useRef<number | null>(null);
   const clipboardTimerRef = useRef<number | null>(null);
 
+  useEffect(() => {
+    const revealTimers = revealTimersRef.current;
+    return () => {
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+      if (clipboardTimerRef.current) window.clearTimeout(clipboardTimerRef.current);
+      Object.values(revealTimers).forEach((t) => window.clearTimeout(t));
+    };
+  }, []);
+
   const notify = useCallback((msg: string, type: "success" | "warn" = "success") => {
     setToast({ msg, type });
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
@@ -801,12 +810,16 @@ export default function App() {
   const activeBg = session.type === "locked" ? LOGIN_BG_IMAGE : vaultBgImage;
 
   return (
-    <div
-      className="min-h-screen w-full text-slate-100 relative overflow-x-hidden bg-slate-950 bg-cover bg-center bg-no-repeat bg-fixed font-sans antialiased selection:bg-rose-500/40 transition-all duration-500"
-      style={{ backgroundImage: `url('${activeBg}')` }}
-    >
+    <div className="min-h-[100dvh] w-full text-slate-100 relative isolate overflow-x-hidden bg-slate-950 font-sans antialiased selection:bg-rose-500/40">
+      {/* Sabit arka plan katmanı: mobilde bg-fixed kaynaklı zoom/bozulma sorunlarını önler */}
       <div
-        className={`fixed inset-0 pointer-events-none transition-all duration-500 ${
+        aria-hidden="true"
+        className="fixed inset-0 -z-10 pointer-events-none bg-cover bg-center bg-no-repeat transition-all duration-500"
+        style={{ backgroundImage: `url('${activeBg}')` }}
+      />
+      <div
+        aria-hidden="true"
+        className={`fixed inset-0 -z-10 pointer-events-none transition-all duration-500 ${
           session.type === "locked"
             ? "bg-gradient-to-r from-slate-950/15 via-slate-950/25 to-slate-950/75"
             : "bg-gradient-to-br from-slate-950/60 via-slate-950/35 to-slate-950/65"
@@ -817,12 +830,12 @@ export default function App() {
 
       {toast && (
         <div
-          className={`fixed bottom-6 right-6 z-[70] flex items-center gap-3 bg-slate-950/95 px-5 py-3.5 rounded-2xl shadow-2xl shadow-black/80 ring-1 ${
+          className={`fixed bottom-3.5 left-3 right-3 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-md z-[70] flex items-center gap-3 bg-slate-950/95 px-4 sm:px-5 py-3 sm:py-3.5 rounded-2xl shadow-2xl shadow-black/80 ring-1 ${
             toast.type === "warn" ? "ring-amber-400/50 text-amber-200" : "ring-emerald-400/40 text-emerald-200"
           }`}
         >
-          <span className={`w-2.5 h-2.5 rounded-full animate-pulse ${toast.type === "warn" ? "bg-amber-400" : "bg-emerald-400"}`} />
-          <span className="text-sm font-medium tracking-wide">{toast.msg}</span>
+          <span className={`w-2.5 h-2.5 rounded-full shrink-0 animate-pulse ${toast.type === "warn" ? "bg-amber-400" : "bg-emerald-400"}`} />
+          <span className="text-xs sm:text-sm font-medium tracking-wide leading-snug">{toast.msg}</span>
         </div>
       )}
 
@@ -853,28 +866,28 @@ export default function App() {
           onEmergencyWipe={handleWipeAll}
         />
       ) : (
-        <div className="relative z-10 max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 py-6 lg:py-8 space-y-6">
+        <div className="relative z-10 w-full max-w-[1720px] mx-auto px-3 sm:px-5 md:px-6 lg:px-8 xl:px-10 py-3.5 sm:py-5 lg:py-7 space-y-4 sm:space-y-5 lg:space-y-6">
           {/* ÜST BAŞLIK */}
-          <header className="relative overflow-hidden flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-slate-950/88 border border-rose-500/20 ring-1 ring-inset ring-white/10 rounded-3xl p-5 lg:px-7 shadow-2xl">
+          <header className="relative overflow-hidden flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-slate-950/88 border border-rose-500/20 ring-1 ring-inset ring-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-5 lg:px-7 shadow-2xl">
             <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-rose-400/70 to-transparent" />
-            <div className="flex items-center gap-4">
+            <div className="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
               <div
-                className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${
+                className={`w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-gradient-to-br ${
                   session.type === "owner" ? "from-rose-600 via-pink-600 to-emerald-600" : currentMember?.color || "from-emerald-500 to-teal-600"
-                } flex items-center justify-center shadow-lg text-2xl ring-2 ring-white/20 shrink-0`}
+                } flex items-center justify-center shadow-lg text-xl sm:text-2xl ring-2 ring-white/20 shrink-0`}
               >
-                {session.type === "owner" ? <Icons.Shield className="w-7 h-7 text-white" /> : currentMember?.avatar}
+                {session.type === "owner" ? <Icons.Shield className="w-6 h-6 sm:w-7 sm:h-7 text-white" /> : currentMember?.avatar}
               </div>
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="text-xl lg:text-2xl font-extrabold tracking-tight text-white">GENC AİLESİ Kasası</h1>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                  <h1 className="text-lg sm:text-xl lg:text-2xl font-extrabold tracking-tight text-white">GENC AİLESİ Kasası</h1>
                   {session.type === "owner" ? (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/35">
+                    <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold px-2 sm:px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/35">
                       <Icons.Crown className="w-3 h-3" />
                       OWNER YÖNETİM
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                    <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold px-2 sm:px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
                       Aktif Hesap: {currentMember?.name}
                     </span>
                   )}
@@ -882,7 +895,7 @@ export default function App() {
                     💖 Birlikte Daha Güçlü • {autoLockMinutes > 0 ? `${autoLockMinutes} dk Oto-Kilit` : "Oto-Kilit Kapalı"}
                   </span>
                 </div>
-                <p className="text-xs lg:text-sm text-slate-300 mt-1">
+                <p className="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
                   {session.type === "owner"
                     ? "Tüm aile profillerini yönetebilir, PC-Telefon arası şifreli senkronizasyon yapabilir ve kasa arka planını özelleştirebilirsiniz."
                     : `Yeni kaydettiğiniz her şifre otomatik olarak ${currentMember?.name} hesabı için şifrelenir.`}
@@ -890,12 +903,12 @@ export default function App() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full lg:w-auto lg:justify-end">
               <button
                 onClick={() => openAddModal("gmail")}
-                className="flex items-center gap-2 bg-gradient-to-r from-rose-600 to-pink-600 hover:brightness-110 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg shadow-rose-600/25 transition cursor-pointer"
+                className="flex-1 sm:flex-initial min-h-[40px] flex items-center justify-center gap-2 bg-gradient-to-r from-rose-600 to-pink-600 hover:brightness-110 text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl shadow-lg shadow-rose-600/25 transition cursor-pointer whitespace-nowrap"
               >
-                <Icons.Plus className="w-4 h-4" />
+                <Icons.Plus className="w-4 h-4 shrink-0" />
                 {session.type === "member" ? `${currentMember?.name} İçin Kaydet` : "Yeni Şifre Kaydet"}
               </button>
 
@@ -903,56 +916,62 @@ export default function App() {
                 <>
                   <button
                     onClick={() => setShowSyncModal(true)}
-                    className={`flex items-center gap-2 border text-sm font-semibold px-3.5 py-2.5 rounded-xl transition cursor-pointer ${
+                    className={`min-h-[40px] flex items-center justify-center gap-2 border text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl transition cursor-pointer ${
                       cloudConfig.enabled
                         ? "bg-sky-500/20 hover:bg-sky-500/30 border-sky-400/40 text-sky-200"
                         : "bg-white/10 hover:bg-white/15 border-white/15 text-slate-100"
                     }`}
+                    title="PC / Telefon Senkronizasyonu"
                   >
-                    <Icons.Cloud className="w-4 h-4" />
-                    <span>Senkronizasyon</span>
+                    <Icons.Cloud className="w-4 h-4 shrink-0" />
+                    <span className="hidden sm:inline">Senkronizasyon</span>
                     {cloudConfig.enabled && <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />}
                   </button>
                   <button
                     onClick={() => setShowAuditModal(true)}
-                    className="flex items-center gap-1.5 bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-sm font-medium px-3 py-2.5 rounded-xl transition cursor-pointer"
+                    className="min-h-[40px] flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-xs sm:text-sm font-medium px-3 py-2 sm:py-2.5 rounded-xl transition cursor-pointer"
                     title="Güvenlik Denetimi"
+                    aria-label="Güvenlik Denetimi"
                   >
-                    <Icons.Alert className="w-4 h-4 text-amber-300" />
+                    <Icons.Alert className="w-4 h-4 text-amber-300 shrink-0" />
                     <span className="hidden xl:inline">Denetim</span>
                   </button>
                   <button
                     onClick={() => setShowFamilyModal(true)}
-                    className="flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-sm font-medium px-3.5 py-2.5 rounded-xl transition cursor-pointer"
+                    className="min-h-[40px] flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-xs sm:text-sm font-medium px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl transition cursor-pointer whitespace-nowrap"
                   >
-                    <Icons.Users className="w-4 h-4" />
+                    <Icons.Users className="w-4 h-4 shrink-0" />
                     Aile ({family.length})
                   </button>
                   <button
                     onClick={() => setShowLogsModal(true)}
-                    className="flex items-center gap-1.5 bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-sm font-medium px-3 py-2.5 rounded-xl transition cursor-pointer"
+                    className="min-h-[40px] flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-xs sm:text-sm font-medium px-3 py-2 sm:py-2.5 rounded-xl transition cursor-pointer"
                     title="Güvenlik Günlüğü"
+                    aria-label="Güvenlik Günlüğü"
                   >
                     <Icons.History className="w-4 h-4" />
                   </button>
                   <button
                     onClick={handleExportBackup}
-                    className="flex items-center gap-1.5 bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-sm font-medium px-3 py-2.5 rounded-xl transition cursor-pointer"
+                    className="min-h-[40px] flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-xs sm:text-sm font-medium px-3 py-2 sm:py-2.5 rounded-xl transition cursor-pointer"
                     title="JSON Yedek İndir"
+                    aria-label="JSON Yedek İndir"
                   >
                     <Icons.Download className="w-4 h-4" />
                   </button>
                   <button
                     onClick={() => fileInputRef.current?.click()}
-                    className="flex items-center gap-1.5 bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-sm font-medium px-3 py-2.5 rounded-xl transition cursor-pointer"
+                    className="min-h-[40px] flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-xs sm:text-sm font-medium px-3 py-2 sm:py-2.5 rounded-xl transition cursor-pointer"
                     title="JSON Yedekten İçe Aktar"
+                    aria-label="JSON Yedekten İçe Aktar"
                   >
                     <Icons.Upload className="w-4 h-4" />
                   </button>
                   <button
                     onClick={() => setShowSettingsModal(true)}
-                    className="flex items-center gap-1.5 bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-sm font-medium px-3 py-2.5 rounded-xl transition cursor-pointer"
+                    className="min-h-[40px] flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-xs sm:text-sm font-medium px-3 py-2 sm:py-2.5 rounded-xl transition cursor-pointer"
                     title="Yönetici & Görünüm Ayarları"
+                    aria-label="Yönetici ve Görünüm Ayarları"
                   >
                     <Icons.Settings className="w-4 h-4" />
                   </button>
@@ -961,38 +980,38 @@ export default function App() {
 
               <button
                 onClick={handleLogout}
-                className="flex items-center gap-2 bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/30 text-rose-200 text-sm font-medium px-3.5 py-2.5 rounded-xl transition cursor-pointer"
+                className="min-h-[40px] flex items-center justify-center gap-1.5 sm:gap-2 bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/30 text-rose-200 text-xs sm:text-sm font-medium px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl transition cursor-pointer ml-auto sm:ml-0"
               >
-                <Icons.Lock className="w-4 h-4" />
+                <Icons.Lock className="w-4 h-4 shrink-0" />
                 Kilitle
               </button>
             </div>
           </header>
 
           {/* İSTATİSTİK KARTLARI */}
-          <section className="grid grid-cols-2 lg:grid-cols-5 gap-3.5 lg:gap-4">
-            <div className="bg-slate-950/86 border border-white/15 ring-1 ring-inset ring-white/5 rounded-2xl p-4 lg:p-5 shadow-lg">
-              <div className="text-[11px] uppercase tracking-wider text-slate-400">Erişilebilir Kayıt</div>
-              <div className="text-2xl lg:text-3xl font-extrabold text-white mt-1">{stats.total}</div>
-              <div className="text-xs text-slate-400 mt-0.5">AES-GCM şifreli</div>
+          <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3.5 lg:gap-4">
+            <div className="bg-slate-950/86 border border-white/15 ring-1 ring-inset ring-white/5 rounded-2xl p-3.5 sm:p-4 lg:p-5 shadow-lg">
+              <div className="text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-400">Erişilebilir Kayıt</div>
+              <div className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white mt-1">{stats.total}</div>
+              <div className="text-[11px] sm:text-xs text-slate-400 mt-0.5">AES-GCM şifreli</div>
             </div>
 
-            <div className="bg-slate-950/86 border border-white/15 ring-1 ring-inset ring-white/5 rounded-2xl p-4 lg:p-5 shadow-lg">
-              <div className="text-[11px] uppercase tracking-wider text-slate-400">
+            <div className="bg-slate-950/86 border border-white/15 ring-1 ring-inset ring-white/5 rounded-2xl p-3.5 sm:p-4 lg:p-5 shadow-lg">
+              <div className="text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-400 truncate">
                 {session.type === "member" ? `${currentMember?.name} Hesabı` : "Yönetim Hesabı"}
               </div>
-              <div className="text-2xl lg:text-3xl font-extrabold text-rose-300 mt-1">{stats.myOwnedCount}</div>
-              <div className="text-xs text-slate-400 mt-0.5">Bu hesaba kayıtlı</div>
+              <div className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-rose-300 mt-1">{stats.myOwnedCount}</div>
+              <div className="text-[11px] sm:text-xs text-slate-400 mt-0.5">Bu hesaba kayıtlı</div>
             </div>
 
             <div
               onClick={() => setShowAuditModal(true)}
-              className="bg-slate-950/86 border border-white/15 hover:border-emerald-400/50 ring-1 ring-inset ring-white/5 rounded-2xl p-4 lg:p-5 shadow-lg cursor-pointer transition"
+              className="bg-slate-950/86 border border-white/15 hover:border-emerald-400/50 ring-1 ring-inset ring-white/5 rounded-2xl p-3.5 sm:p-4 lg:p-5 shadow-lg cursor-pointer transition"
             >
-              <div className="text-[11px] uppercase tracking-wider text-slate-400">Güvenlik Skoru</div>
+              <div className="text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-400">Güvenlik Skoru</div>
               <div className="flex items-baseline gap-2 mt-1">
-                <span className="text-2xl lg:text-3xl font-extrabold text-emerald-300">%{stats.securityScore}</span>
-                <span className="text-xs text-emerald-400/80">{stats.strongCount} güçlü</span>
+                <span className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-emerald-300">%{stats.securityScore}</span>
+                <span className="text-[11px] sm:text-xs text-emerald-400/80">{stats.strongCount} güçlü</span>
               </div>
               <div className="w-full h-1.5 bg-slate-800 rounded-full mt-2.5 overflow-hidden">
                 <div className="h-full bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full transition-all" style={{ width: `${stats.securityScore}%` }} />
@@ -1002,34 +1021,34 @@ export default function App() {
             <button
               type="button"
               onClick={() => setActiveCategory(activeCategory === "weak" ? "all" : "weak")}
-              className={`text-left rounded-2xl p-4 lg:p-5 border ring-1 ring-inset ring-white/5 shadow-lg transition cursor-pointer ${
+              className={`text-left rounded-2xl p-3.5 sm:p-4 lg:p-5 border ring-1 ring-inset ring-white/5 shadow-lg transition cursor-pointer ${
                 activeCategory === "weak" ? "bg-rose-950/90 border-rose-400/60" : "bg-slate-950/86 border-white/15 hover:bg-slate-900/95"
               }`}
             >
-              <div className="text-[11px] uppercase tracking-wider text-slate-400">Zayıf Şifre</div>
-              <div className={`text-2xl lg:text-3xl font-extrabold mt-1 ${stats.weakCount > 0 ? "text-rose-400" : "text-emerald-300"}`}>
+              <div className="text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-400">Zayıf Şifre</div>
+              <div className={`text-xl sm:text-2xl lg:text-3xl font-extrabold mt-1 ${stats.weakCount > 0 ? "text-rose-400" : "text-emerald-300"}`}>
                 {stats.weakCount}
               </div>
-              <div className="text-xs text-slate-400 mt-0.5">{stats.weakCount > 0 ? "Filtrelemek için tıklayın →" : "Zayıf şifre yok"}</div>
+              <div className="text-[11px] sm:text-xs text-slate-400 mt-0.5 truncate">{stats.weakCount > 0 ? "Filtrelemek için tıklayın →" : "Zayıf şifre yok"}</div>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveCategory(activeCategory === "reused" ? "all" : "reused")}
-              className={`col-span-2 lg:col-span-1 text-left rounded-2xl p-4 lg:p-5 border ring-1 ring-inset ring-white/5 shadow-lg transition cursor-pointer ${
+              className={`col-span-2 sm:col-span-2 lg:col-span-1 text-left rounded-2xl p-3.5 sm:p-4 lg:p-5 border ring-1 ring-inset ring-white/5 shadow-lg transition cursor-pointer ${
                 activeCategory === "reused" ? "bg-amber-950/90 border-amber-400/60" : "bg-slate-950/86 border-white/15 hover:bg-slate-900/95"
               }`}
             >
-              <div className="text-[11px] uppercase tracking-wider text-slate-400">Tekrarlanan Şifre</div>
-              <div className={`text-2xl lg:text-3xl font-extrabold mt-1 ${stats.reusedCount > 0 ? "text-amber-400" : "text-emerald-300"}`}>
+              <div className="text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-400">Tekrarlanan Şifre</div>
+              <div className={`text-xl sm:text-2xl lg:text-3xl font-extrabold mt-1 ${stats.reusedCount > 0 ? "text-amber-400" : "text-emerald-300"}`}>
                 {stats.reusedCount}
               </div>
-              <div className="text-xs text-slate-400 mt-0.5">{stats.reusedCount > 0 ? "Aynı şifre uyarısı →" : "Tüm şifreler benzersiz"}</div>
+              <div className="text-[11px] sm:text-xs text-slate-400 mt-0.5 truncate">{stats.reusedCount > 0 ? "Aynı şifre uyarısı →" : "Tüm şifreler benzersiz"}</div>
             </button>
           </section>
 
           {/* AİLE ÜYESİ KARTLARI */}
-          <section className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 lg:gap-4">
+          <section className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 lg:gap-4">
             {family.map((member) => {
               const ownedCount = passwords.filter((p) => p.accountOwnerId === member.id).length;
               const sharedCount = passwords.filter((p) => p.accountOwnerId !== member.id && p.sharedWith.includes(member.id)).length;
@@ -1043,17 +1062,17 @@ export default function App() {
                   onClick={() => {
                     if (session.type === "owner") setFilterMemberId(isFiltered ? "all" : member.id);
                   }}
-                  className={`flex items-center gap-3.5 p-4 rounded-2xl border ring-1 ring-inset ring-white/5 shadow-lg text-left transition ${
+                  className={`flex items-center gap-3 sm:gap-3.5 p-3 sm:p-4 rounded-2xl border ring-1 ring-inset ring-white/5 shadow-lg text-left transition min-w-0 ${
                     isFiltered || isCurrentUser ? `bg-slate-900/95 border-rose-400 ring-2 ${member.ring}` : "bg-slate-950/84 border-white/15 hover:bg-slate-900/95"
                   } ${session.type === "owner" ? "cursor-pointer" : "cursor-default"}`}
                 >
-                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${member.color} flex items-center justify-center text-2xl shadow-md shrink-0`}>
+                  <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br ${member.color} flex items-center justify-center text-xl sm:text-2xl shadow-md shrink-0`}>
                     {member.avatar}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-1">
+                    <div className="flex items-center justify-between gap-1.5">
                       <span className="font-bold text-sm lg:text-base text-white truncate">{member.name}</span>
-                      <span className={`text-[10px] px-2 py-0.5 rounded-md font-semibold ${member.hasPin ? "bg-emerald-500/20 text-emerald-300" : "bg-slate-500/25 text-slate-300"}`}>
+                      <span className={`text-[10px] px-2 py-0.5 rounded-md font-semibold shrink-0 ${member.hasPin ? "bg-emerald-500/20 text-emerald-300" : "bg-slate-500/25 text-slate-300"}`}>
                         {member.hasPin ? "PIN ✓" : "Yeni"}
                       </span>
                     </div>
@@ -1068,7 +1087,7 @@ export default function App() {
 
           {/* FİLTRE, SIRALAMA VE ARAMA */}
           <div className="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 md:flex-wrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {[
                 { key: "all", label: `Tümü (${categoryCounts.all})` },
                 { key: "mine", label: `${session.type === "member" ? `👤 ${currentMember?.name}` : "👑 Yönetim"} (${categoryCounts.mine})` },
@@ -1081,7 +1100,7 @@ export default function App() {
                 <button
                   key={tab.key}
                   onClick={() => setActiveCategory(tab.key as typeof activeCategory)}
-                  className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition cursor-pointer ${
+                  className={`shrink-0 whitespace-nowrap px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition cursor-pointer ${
                     activeCategory === tab.key ? "bg-white text-slate-950 border-white shadow-md font-semibold" : "bg-slate-950/86 text-slate-200 border-white/15 hover:bg-slate-900"
                   }`}
                 >
@@ -1092,18 +1111,18 @@ export default function App() {
               {session.type === "owner" && filterMemberId !== "all" && (
                 <button
                   onClick={() => setFilterMemberId("all")}
-                  className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-600/85 text-white border border-rose-400/50 hover:bg-rose-600 cursor-pointer"
+                  className="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-600/85 text-white border border-rose-400/50 hover:bg-rose-600 cursor-pointer"
                 >
                   Üye Filtresini Temizle ✕
                 </button>
               )}
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 xl:shrink-0">
               <select
                 value={sortMode}
                 onChange={(e) => setSortMode(e.target.value as SortMode)}
-                className="bg-slate-950/88 border border-white/15 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-rose-400"
+                className="w-full sm:w-auto bg-slate-950/88 border border-white/15 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-rose-400"
               >
                 <option value="recent">Sırala: En Son Güncellenen</option>
                 <option value="title">Sırala: İsim (A-Z)</option>
@@ -1111,7 +1130,7 @@ export default function App() {
                 <option value="category">Sırala: Kategoriye Göre</option>
               </select>
 
-              <div className="relative w-full sm:w-80">
+              <div className="relative w-full sm:flex-1 xl:w-72 2xl:w-80">
                 <Icons.Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   ref={searchInputRef}
@@ -1130,29 +1149,31 @@ export default function App() {
             </div>
           </div>
 
-          {/* KASA KARTLARI */}
+          {/* KASA KARTLARI (Pencere genişliğine göre sütun sayısını otomatik ayarlar) */}
           {!vaultReady ? (
-            <div className="bg-slate-950/86 border border-white/15 rounded-3xl p-12 text-center text-sm text-slate-300">Şifreli kasa çözülüyor...</div>
+            <div className="bg-slate-950/86 border border-white/15 rounded-2xl sm:rounded-3xl p-8 sm:p-12 text-center text-sm text-slate-300">
+              Şifreli kasa çözülüyor...
+            </div>
           ) : visiblePasswords.length === 0 ? (
-            <div className="relative overflow-hidden bg-slate-950/88 border border-white/15 ring-1 ring-inset ring-white/5 rounded-3xl p-10 sm:p-14 text-center shadow-2xl">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-rose-500/25 to-pink-500/25 border border-rose-400/30 flex items-center justify-center mx-auto mb-4 text-rose-300">
-                <Icons.Shield className="w-8 h-8" />
+            <div className="relative overflow-hidden bg-slate-950/88 border border-white/15 ring-1 ring-inset ring-white/5 rounded-2xl sm:rounded-3xl p-6 sm:p-12 lg:p-14 text-center shadow-2xl">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-rose-500/25 to-pink-500/25 border border-rose-400/30 flex items-center justify-center mx-auto mb-4 text-rose-300">
+                <Icons.Shield className="w-7 h-7 sm:w-8 sm:h-8" />
               </div>
-              <h3 className="text-xl lg:text-2xl font-bold text-white">
+              <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-white">
                 {accessiblePasswords.length === 0 ? "GENC AİLESİ Kasanız Hazır" : "Bu filtreye uygun kayıt bulunamadı"}
               </h3>
-              <p className="text-sm text-slate-300 max-w-lg mx-auto mt-2 mb-6 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto mt-2 mb-6 leading-relaxed">
                 {accessiblePasswords.length === 0
                   ? "Aşağıdan kategori seçerek ilk şifrenizi kaydedebilir veya Senkronizasyon menüsünden diğer cihazınızdaki verileri aktarabilirsiniz."
                   : "Arama kriterini veya kategori filtresini temizleyerek diğer kayıtları görüntüleyebilirsiniz."}
               </p>
 
-              <div className="flex flex-wrap items-center justify-center gap-3">
+              <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
                 {(["gmail", "app", "web", "finance"] as Category[]).map((catKey) => (
                   <button
                     key={catKey}
                     onClick={() => openAddModal(catKey)}
-                    className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition cursor-pointer"
+                    className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl transition cursor-pointer"
                   >
                     <CategoryIcon category={catKey} />+ {CATEGORY_META[catKey].short} Ekle
                   </button>
@@ -1160,7 +1181,7 @@ export default function App() {
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4 lg:gap-5">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-3.5 sm:gap-4 lg:gap-5">
               {visiblePasswords.map((item) => {
                 const cat = CATEGORY_META[item.category];
                 const isRevealed = !!revealedIds[item.id];
@@ -1173,10 +1194,10 @@ export default function App() {
                 return (
                   <div
                     key={item.id}
-                    className="relative flex flex-col justify-between bg-slate-950/88 border border-white/15 hover:border-rose-400/60 ring-1 ring-inset ring-white/5 rounded-3xl p-5 shadow-xl transition duration-200 group"
+                    className="relative flex flex-col justify-between bg-slate-950/88 border border-white/15 hover:border-rose-400/60 ring-1 ring-inset ring-white/5 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-xl transition duration-200 group min-w-0"
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2 mb-3.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                         <div className="flex items-center gap-1.5 flex-wrap">
                           <span className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full border ${cat.badge}`}>
                             <CategoryIcon category={item.category} />
@@ -1189,23 +1210,24 @@ export default function App() {
                           )}
                         </div>
 
-                        <div className="flex items-center gap-1">
-                          <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-white/10 text-slate-200 border border-white/10">
-                            <span>{ownerBadge.avatar}</span>
-                            <span>{ownerBadge.name}</span>
+                        <div className="flex items-center gap-1 ml-auto">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-white/10 text-slate-200 border border-white/10 max-w-[140px] truncate">
+                            <span className="shrink-0">{ownerBadge.avatar}</span>
+                            <span className="truncate">{ownerBadge.name}</span>
                           </span>
                           <button
                             onClick={() => setPasswords((prev) => prev.map((p) => (p.id === item.id ? { ...p, favorite: !p.favorite } : p)))}
-                            className={`p-1.5 rounded-lg transition cursor-pointer ${
+                            className={`p-1.5 rounded-lg transition cursor-pointer shrink-0 ${
                               item.favorite ? "text-amber-400 bg-amber-400/10" : "text-slate-400 hover:text-amber-300 hover:bg-white/5"
                             }`}
+                            aria-label="Favorilere ekle/çıkar"
                           >
                             <Icons.Star filled={item.favorite} />
                           </button>
                         </div>
                       </div>
 
-                      <div onClick={() => setDetailEntry(item)} className="flex items-center gap-3 mb-4 cursor-pointer">
+                      <div onClick={() => setDetailEntry(item)} className="flex items-center gap-3 mb-4 cursor-pointer min-w-0">
                         <div className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${cat.gradient} flex items-center justify-center text-white font-extrabold text-base shadow-lg shrink-0`}>
                           {item.title.slice(0, 2).toUpperCase()}
                         </div>
@@ -1218,7 +1240,7 @@ export default function App() {
                       </div>
 
                       <div className="bg-slate-900/90 border border-white/10 rounded-2xl p-2.5 mb-2.5 flex items-center justify-between gap-2">
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1">
                           <div className="text-[10px] uppercase tracking-wider text-slate-400">E-posta / Kullanıcı</div>
                           <div className="text-sm text-slate-100 font-medium truncate">{item.username}</div>
                         </div>
@@ -1226,6 +1248,7 @@ export default function App() {
                           onClick={() => copyText(item.username, "Kullanıcı adı")}
                           className="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition shrink-0 cursor-pointer"
                           title="Kopyala"
+                          aria-label="Kullanıcı adını kopyala"
                         >
                           <Icons.Copy />
                         </button>
@@ -1234,9 +1257,9 @@ export default function App() {
                       <div className="bg-slate-900/90 border border-white/10 rounded-2xl p-2.5 mb-3">
                         <div className="flex items-center justify-between gap-2">
                           <div className="min-w-0 flex-1">
-                            <div className="flex items-center justify-between">
-                              <span className="text-[10px] uppercase tracking-wider text-slate-400">Şifre</span>
-                              <span className={`text-[10px] font-semibold ${strength.textColor}`}>
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-[10px] uppercase tracking-wider text-slate-400 shrink-0">Şifre</span>
+                              <span className={`text-[10px] font-semibold truncate ${strength.textColor}`}>
                                 {strength.label} • {strength.crackTime}
                               </span>
                             </div>
@@ -1250,6 +1273,7 @@ export default function App() {
                               onClick={() => toggleReveal(item.id)}
                               className="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition cursor-pointer"
                               title={isRevealed ? "Gizle" : "Göster (25 sn)"}
+                              aria-label={isRevealed ? "Şifreyi gizle" : "Şifreyi göster"}
                             >
                               {isRevealed ? <Icons.EyeOff /> : <Icons.Eye />}
                             </button>
@@ -1257,6 +1281,7 @@ export default function App() {
                               onClick={() => copyText(item.password, "Şifre", true)}
                               className="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition cursor-pointer"
                               title="Şifreyi kopyala"
+                              aria-label="Şifreyi kopyala"
                             >
                               <Icons.Copy />
                             </button>
@@ -1280,40 +1305,47 @@ export default function App() {
                       )}
                     </div>
 
-                    <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
+                    <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
                         <div className="flex items-center -space-x-1.5">
                           {item.sharedWith.length === 0 ? (
                             <span className="text-[11px] text-amber-300">Sadece Yönetim</span>
                           ) : (
-                            item.sharedWith.map((mId) => {
-                              const mem = family.find((f) => f.id === mId);
-                              if (!mem) return null;
-                              return (
-                                <span
-                                  key={mId}
-                                  title={mem.name}
-                                  className={`w-7 h-7 rounded-full bg-gradient-to-br ${mem.color} border-2 border-slate-900 flex items-center justify-center text-xs`}
-                                >
-                                  {mem.avatar}
+                            <>
+                              {item.sharedWith.slice(0, 4).map((mId) => {
+                                const mem = family.find((f) => f.id === mId);
+                                if (!mem) return null;
+                                return (
+                                  <span
+                                    key={mId}
+                                    title={mem.name}
+                                    className={`w-7 h-7 rounded-full bg-gradient-to-br ${mem.color} border-2 border-slate-900 flex items-center justify-center text-xs`}
+                                  >
+                                    {mem.avatar}
+                                  </span>
+                                );
+                              })}
+                              {item.sharedWith.length > 4 && (
+                                <span className="w-7 h-7 rounded-full bg-slate-800 border-2 border-slate-900 flex items-center justify-center text-[10px] font-bold text-slate-200">
+                                  +{item.sharedWith.length - 4}
                                 </span>
-                              );
-                            })
+                              )}
+                            </>
                           )}
                         </div>
-                        <button onClick={() => setDetailEntry(item)} className="text-[11px] text-slate-400 hover:text-white underline-offset-2 hover:underline cursor-pointer">
+                        <button onClick={() => setDetailEntry(item)} className="text-[11px] text-slate-400 hover:text-white underline-offset-2 hover:underline cursor-pointer shrink-0">
                           Detay
                         </button>
                       </div>
 
-                      <div className="flex items-center gap-1">
+                      <div className="flex items-center gap-1 ml-auto">
                         {item.url && (
                           <a
                             href={item.url}
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={() => copyText(item.password, "Şifre (Giriş için)", true)}
-                            className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-400/30 transition"
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-400/30 transition whitespace-nowrap"
                           >
                             Giriş Yap
                             <Icons.ExternalLink className="w-3 h-3" />
@@ -1328,6 +1360,7 @@ export default function App() {
                               }}
                               className="p-1.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition cursor-pointer"
                               title="Düzenle"
+                              aria-label="Kaydı düzenle"
                             >
                               <Icons.Edit />
                             </button>
@@ -1335,6 +1368,7 @@ export default function App() {
                               onClick={() => setDeleteTarget(item)}
                               className="p-1.5 rounded-lg text-rose-300 hover:bg-rose-500/20 transition cursor-pointer"
                               title="Sil"
+                              aria-label="Kaydı sil"
                             >
                               <Icons.Trash />
                             </button>

@@ -7,9 +7,20 @@
   body {
     margin: 0;
     padding: 0;
+    min-height: 100dvh;
     background-color: #020617;
     color: #f1f5f9;
+    padding-bottom: env(safe-area-inset-bottom);
   }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 ::-webkit-scrollbar {

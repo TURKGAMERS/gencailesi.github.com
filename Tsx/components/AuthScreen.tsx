@@ -80,24 +80,22 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
   if (pendingRecoveryKey) {
     return (
-      <div className="relative z-10 min-h-screen flex items-center justify-center lg:justify-end p-4 sm:p-6 lg:px-14 xl:px-20">
-        <div className="w-full max-w-lg bg-slate-950/92 border border-amber-400/40 rounded-[32px] p-8 shadow-2xl shadow-black/90 ring-1 ring-inset ring-white/10 relative overflow-hidden">
+      <div className="relative z-10 min-h-[100dvh] flex items-center justify-center lg:justify-end p-3 sm:p-6 lg:px-12 xl:px-20">
+        <div className="w-full max-w-lg max-h-[94dvh] overflow-y-auto bg-slate-950/92 border border-amber-400/40 rounded-3xl sm:rounded-[32px] p-6 sm:p-8 shadow-2xl shadow-black/90 ring-1 ring-inset ring-white/10 relative">
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/90 to-transparent" />
           <div className="flex flex-col items-center text-center mb-6">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-rose-500 to-amber-500 flex items-center justify-center shadow-xl mb-4 text-white">
-              <Icons.Key className="w-8 h-8" />
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-rose-500 to-amber-500 flex items-center justify-center shadow-xl mb-4 text-white">
+              <Icons.Key className="w-7 h-7 sm:w-8 sm:h-8" />
             </div>
-            <h2 className="text-2xl font-extrabold text-white tracking-tight">Kurtarma Anahtarınız Hazır</h2>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Kurtarma Anahtarınız Hazır</h2>
             <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
               Şifrenizi veya aile üyelerinin PIN kodunu unutursanız bu anahtar ile sıfırlama yapabilirsiniz.
             </p>
           </div>
 
-          <div className="bg-slate-900 border border-amber-400/40 rounded-2xl p-5 text-center mb-5">
-            <div className="text-[11px] uppercase tracking-widest text-amber-300 mb-1.5">
-              GENC AİLESİ Kurtarma Anahtarı
-            </div>
-            <div className="text-lg sm:text-xl font-mono font-bold text-white tracking-wider select-all">
+          <div className="bg-slate-900 border border-amber-400/40 rounded-2xl p-4 sm:p-5 text-center mb-5">
+            <div className="text-[11px] uppercase tracking-widest text-amber-300 mb-1.5">GENC AİLESİ Kurtarma Anahtarı</div>
+            <div className="text-base sm:text-xl font-mono font-bold text-white tracking-wider select-all break-all">
               {pendingRecoveryKey}
             </div>
           </div>
@@ -149,37 +147,37 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
   }
 
   return (
-    <div className="relative z-10 min-h-screen flex items-center justify-center lg:justify-end p-4 sm:p-6 lg:px-14 xl:px-20">
-      <div className="w-full max-w-[465px] bg-slate-950/90 border border-rose-500/25 rounded-[32px] p-6 sm:p-8 shadow-2xl shadow-black/95 ring-1 ring-inset ring-white/10 relative overflow-hidden">
+    <div className="relative z-10 min-h-[100dvh] flex items-center justify-center lg:justify-end p-3 sm:p-6 lg:px-10 xl:px-16 2xl:px-24">
+      <div className="w-full max-w-[430px] xl:max-w-[465px] max-h-[94dvh] overflow-y-auto bg-slate-950/90 border border-rose-500/25 rounded-3xl sm:rounded-[32px] p-5 sm:p-7 xl:p-8 shadow-2xl shadow-black/95 ring-1 ring-inset ring-white/10 relative">
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-rose-400/90 to-transparent" />
 
-        <div className="flex flex-col items-center text-center mb-5">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-600 via-pink-600 to-emerald-600 flex items-center justify-center shadow-xl shadow-rose-500/25 mb-3 ring-4 ring-white/10">
-            <Icons.Shield className="w-7 h-7 text-white" />
+        <div className="flex flex-col items-center text-center mb-4 sm:mb-5">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-rose-600 via-pink-600 to-emerald-600 flex items-center justify-center shadow-xl shadow-rose-500/25 mb-2.5 sm:mb-3 ring-4 ring-white/10">
+            <Icons.Shield className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
           </div>
           <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-rose-500/15 text-rose-200 border border-rose-400/30 mb-2">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             Birlikte Daha Güçlü 💖 • AES-256 Şifreli
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">GENC AİLESİ Kasası</h1>
-          <p className="text-xs text-slate-300 mt-1">{family.map((f) => f.name).join(" • ")}</p>
+          <h1 className="text-xl sm:text-2xl xl:text-3xl font-extrabold tracking-tight text-white">GENC AİLESİ Kasası</h1>
+          <p className="text-[11px] sm:text-xs text-slate-300 mt-1 line-clamp-1">{family.map((f) => f.name).join(" • ")}</p>
         </div>
 
         {authView === "login" && (
           <button
             type="button"
             onClick={onOpenSyncModal}
-            className="w-full mb-5 flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-gradient-to-r from-sky-500/15 to-rose-500/10 hover:from-sky-500/25 hover:to-rose-500/20 border border-sky-400/35 text-left transition cursor-pointer group"
+            className="w-full mb-4 sm:mb-5 flex items-center justify-between gap-2.5 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl bg-gradient-to-r from-sky-500/15 to-rose-500/10 hover:from-sky-500/25 hover:to-rose-500/20 border border-sky-400/35 text-left transition cursor-pointer group"
           >
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-400/30 text-sky-300 flex items-center justify-center shrink-0">
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-sky-500/20 border border-sky-400/30 text-sky-300 flex items-center justify-center shrink-0">
                 <Icons.Cloud className="w-4 h-4" />
               </div>
               <div className="min-w-0">
                 <div className="text-xs font-bold text-sky-200 truncate">
                   {ownerHash ? "Cihazlar Arası Eşitle (PC ↔ Telefon)" : "PC'deki Kasayı Bu Cihaza Aktar"}
                 </div>
-                <div className="text-[11px] text-slate-300 truncate">
+                <div className="text-[10px] sm:text-[11px] text-slate-300 truncate">
                   {ownerHash
                     ? cloudConfig.enabled
                       ? `Bulut bağlı • Son: ${cloudConfig.lastSyncedAt || "Hazır"}`
@@ -194,14 +192,14 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
         {authView === "login" && (
           <>
-            <div className="grid grid-cols-2 gap-2 p-1.5 bg-slate-900 rounded-2xl border border-white/10 mb-5">
+            <div className="grid grid-cols-2 gap-1.5 sm:gap-2 p-1.5 bg-slate-900 rounded-2xl border border-white/10 mb-4 sm:mb-5">
               <button
                 type="button"
                 onClick={() => {
                   setLoginTab("owner");
                   setLoginError("");
                 }}
-                className={`flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer ${
+                className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${
                   loginTab === "owner" ? "bg-gradient-to-r from-rose-600 to-pink-600 text-white shadow-lg" : "text-slate-400 hover:text-white"
                 }`}
               >
@@ -214,7 +212,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                   setLoginTab("family");
                   setLoginError("");
                 }}
-                className={`flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer ${
+                className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${
                   loginTab === "family" ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-lg" : "text-slate-400 hover:text-white"
                 }`}
               >
@@ -236,7 +234,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                     setLoginError("");
                   }
                 }}
-                className="space-y-4"
+                className="space-y-3.5 sm:space-y-4"
               >
                 {!ownerHash && (
                   <div className="p-3 rounded-2xl bg-rose-500/10 border border-rose-400/25 text-[11px] text-rose-100 leading-relaxed">
@@ -274,7 +272,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                       }}
                       placeholder="••••••••••••"
                       autoComplete="current-password"
-                      className="w-full bg-slate-900 border border-white/15 rounded-xl px-4 py-3.5 pr-11 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-rose-400 focus:ring-2 focus:ring-rose-500/30 tracking-wider"
+                      className="w-full bg-slate-900 border border-white/15 rounded-xl px-4 py-3 sm:py-3.5 pr-11 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-rose-400 focus:ring-2 focus:ring-rose-500/30 tracking-wider"
                       autoFocus
                     />
                     <button
@@ -303,7 +301,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                       />
                     </div>
 
-                    <div className="p-3.5 rounded-2xl bg-slate-900/90 border border-white/10 space-y-2.5">
+                    <div className="p-3 rounded-2xl bg-slate-900/90 border border-white/10 space-y-2">
                       <div className="text-[11px] font-semibold text-emerald-300">Ekstra Kurtarma: Güvenlik Sorusu (Önerilen)</div>
                       <select
                         value={setupSecQuestion}
@@ -335,7 +333,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
                 <button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-rose-600 via-pink-600 to-rose-600 hover:brightness-110 text-white font-semibold py-3.5 rounded-xl shadow-xl shadow-rose-600/25 transition cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-rose-600 via-pink-600 to-rose-600 hover:brightness-110 text-white font-semibold py-3 sm:py-3.5 rounded-xl shadow-xl shadow-rose-600/25 transition cursor-pointer text-sm"
                 >
                   <Icons.Unlock className="w-4 h-4" />
                   {ownerHash ? "GENC AİLESİ Kasasını Aç" : "Şifreyi Kaydet ve Devam Et"}
@@ -353,11 +351,11 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                     setLoginError("");
                   }
                 }}
-                className="space-y-4"
+                className="space-y-3.5 sm:space-y-4"
               >
                 <div>
                   <label className="block text-xs font-medium text-slate-300 mb-2">Aile Hesabını Seçin</label>
-                  <div className="grid grid-cols-2 gap-2.5 max-h-44 overflow-y-auto pr-0.5">
+                  <div className="grid grid-cols-2 gap-2 max-h-40 overflow-y-auto pr-0.5">
                     {family.map((m) => {
                       const active = selectedMember.id === m.id;
                       return (
@@ -370,15 +368,15 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                             setMemberPinConfirmInput("");
                             setLoginError("");
                           }}
-                          className={`flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition cursor-pointer ${
+                          className={`flex items-center gap-2 p-2 sm:p-2.5 rounded-xl border text-left transition cursor-pointer ${
                             active ? `bg-white/15 border-emerald-400 shadow-lg ring-2 ${m.ring}` : "bg-slate-900/85 border-white/10 hover:bg-white/5"
                           }`}
                         >
-                          <div className={`w-9 h-9 rounded-lg bg-gradient-to-br ${m.color} flex items-center justify-center text-lg shrink-0 shadow`}>
+                          <div className={`w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-gradient-to-br ${m.color} flex items-center justify-center text-base sm:text-lg shrink-0 shadow`}>
                             {m.avatar}
                           </div>
                           <div className="min-w-0">
-                            <div className="text-sm font-semibold text-white truncate">{m.name}</div>
+                            <div className="text-xs sm:text-sm font-semibold text-white truncate">{m.name}</div>
                             <div className="text-[10px] text-slate-400 truncate">{m.hasPin ? "PIN Aktif" : "İlk Giriş"}</div>
                           </div>
                         </button>
@@ -394,9 +392,9 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                 )}
 
                 <div>
-                  <div className="flex items-center justify-between mb-1.5">
+                  <div className="flex flex-wrap items-center justify-between gap-1 mb-1.5">
                     <label className="text-xs font-medium text-slate-300">
-                      {selectedMember.hasPin ? `${selectedMember.name} — Gizli PIN` : `${selectedMember.name} — Gizli PIN Oluştur`}
+                      {selectedMember.hasPin ? `${selectedMember.name} — PIN` : `${selectedMember.name} — PIN Oluştur`}
                     </label>
                     <div className="flex items-center gap-2.5">
                       <button
@@ -404,7 +402,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                         onClick={() => setShowNumpad(!showNumpad)}
                         className="text-[11px] font-semibold text-sky-300 hover:text-sky-200 cursor-pointer"
                       >
-                        {showNumpad ? "Tuş Takımını Gizle" : "🔢 Tuş Takımı"}
+                        {showNumpad ? "Tuşları Gizle" : "🔢 Tuş Takımı"}
                       </button>
                       {selectedMember.hasPin && (
                         <button
@@ -430,7 +428,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                         setLoginError("");
                       }}
                       placeholder="••••"
-                      className="w-full bg-slate-900 border border-white/15 rounded-xl px-4 py-3.5 pr-11 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/30 tracking-widest"
+                      className="w-full bg-slate-900 border border-white/15 rounded-xl px-4 py-3 sm:py-3.5 pr-11 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/30 tracking-widest"
                     />
                     <button
                       type="button"
@@ -443,7 +441,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                 </div>
 
                 {showNumpad && (
-                  <div className="grid grid-cols-3 gap-2 p-2.5 rounded-2xl bg-slate-900/90 border border-white/10">
+                  <div className="grid grid-cols-3 gap-1.5 sm:gap-2 p-2 rounded-2xl bg-slate-900/90 border border-white/10">
                     {["1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "⌫"].map((key) => (
                       <button
                         key={key}
@@ -453,7 +451,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                           else if (key === "⌫") setMemberPinInput((p) => p.slice(0, -1));
                           else handleNumpadDigit(key);
                         }}
-                        className="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-sm font-bold text-white transition cursor-pointer"
+                        className="py-2 sm:py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-sm font-bold text-white transition cursor-pointer"
                       >
                         {key}
                       </button>
@@ -473,7 +471,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                         setLoginError("");
                       }}
                       placeholder="••••"
-                      className="w-full bg-slate-900 border border-white/15 rounded-xl px-4 py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 tracking-widest"
+                      className="w-full bg-slate-900 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 tracking-widest"
                     />
                   </div>
                 )}
@@ -486,7 +484,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
                 <button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 text-white font-semibold py-3.5 rounded-xl shadow-xl shadow-emerald-600/25 transition cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 text-white font-semibold py-3 sm:py-3.5 rounded-xl shadow-xl shadow-emerald-600/25 transition cursor-pointer text-sm"
                 >
                   <Icons.Unlock className="w-4 h-4" />
                   {selectedMember.hasPin ? `${selectedMember.name} Hesabına Giriş Yap` : `PIN Oluştur ve ${selectedMember.name} Hesabını Aç`}
@@ -575,32 +573,10 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                   placeholder="GENC-XXXX-... veya NERA-XXXX-..."
                   className="w-full bg-slate-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm font-mono uppercase text-white focus:outline-none focus:border-rose-400"
                 />
-                <input
-                  type="password"
-                  value={resetNewPw}
-                  onChange={(e) => {
-                    setResetNewPw(e.target.value);
-                    setLoginError("");
-                  }}
-                  placeholder="Yeni gizli yönetim şifresi"
-                  className="w-full bg-slate-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white"
-                />
-                <input
-                  type="password"
-                  value={resetConfirmPw}
-                  onChange={(e) => {
-                    setResetConfirmPw(e.target.value);
-                    setLoginError("");
-                  }}
-                  placeholder="Yeni yönetim şifresi (Tekrar)"
-                  className="w-full bg-slate-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white"
-                />
+                <input type="password" value={resetNewPw} onChange={(e) => { setResetNewPw(e.target.value); setLoginError(""); }} placeholder="Yeni gizli yönetim şifresi" className="w-full bg-slate-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+                <input type="password" value={resetConfirmPw} onChange={(e) => { setResetConfirmPw(e.target.value); setLoginError(""); }} placeholder="Yeni yönetim şifresi (Tekrar)" className="w-full bg-slate-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white" />
                 {loginError && <div className="text-xs text-rose-300 bg-rose-500/15 border border-rose-500/30 rounded-xl px-3 py-2">{loginError}</div>}
-                <button
-                  type="submit"
-                  disabled={!recoveryHash}
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:brightness-110 disabled:opacity-40 text-sm font-semibold text-white cursor-pointer"
-                >
+                <button type="submit" disabled={!recoveryHash} className="w-full py-3 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:brightness-110 disabled:opacity-40 text-sm font-semibold text-white cursor-pointer">
                   Yönetim Şifresini Sıfırla
                 </button>
               </form>
@@ -628,41 +604,11 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                       <span className="text-[10px] uppercase tracking-wider text-emerald-300 block mb-0.5">Güvenlik Sorunuz</span>
                       <strong>{securityQ.question}</strong>
                     </div>
-                    <input
-                      type="text"
-                      value={resetQuestionAnswer}
-                      onChange={(e) => {
-                        setResetQuestionAnswer(e.target.value);
-                        setLoginError("");
-                      }}
-                      placeholder="Cevabınız..."
-                      className="w-full bg-slate-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white"
-                    />
-                    <input
-                      type="password"
-                      value={resetNewPw}
-                      onChange={(e) => {
-                        setResetNewPw(e.target.value);
-                        setLoginError("");
-                      }}
-                      placeholder="Yeni yönetim şifresi"
-                      className="w-full bg-slate-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white"
-                    />
-                    <input
-                      type="password"
-                      value={resetConfirmPw}
-                      onChange={(e) => {
-                        setResetConfirmPw(e.target.value);
-                        setLoginError("");
-                      }}
-                      placeholder="Yeni şifre (Tekrar)"
-                      className="w-full bg-slate-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white"
-                    />
+                    <input type="text" value={resetQuestionAnswer} onChange={(e) => { setResetQuestionAnswer(e.target.value); setLoginError(""); }} placeholder="Cevabınız..." className="w-full bg-slate-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+                    <input type="password" value={resetNewPw} onChange={(e) => { setResetNewPw(e.target.value); setLoginError(""); }} placeholder="Yeni yönetim şifresi" className="w-full bg-slate-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+                    <input type="password" value={resetConfirmPw} onChange={(e) => { setResetConfirmPw(e.target.value); setLoginError(""); }} placeholder="Yeni şifre (Tekrar)" className="w-full bg-slate-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white" />
                     {loginError && <div className="text-xs text-rose-300 bg-rose-500/15 border border-rose-500/30 rounded-xl px-3 py-2">{loginError}</div>}
-                    <button
-                      type="submit"
-                      className="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 text-sm font-semibold text-white cursor-pointer"
-                    >
+                    <button type="submit" className="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 text-sm font-semibold text-white cursor-pointer">
                       Doğrula ve Şifreyi Değiştir
                     </button>
                   </>
@@ -680,16 +626,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                     Kurtarma anahtarınız yoksa aşağıya <strong className="text-white">SIFIRLA</strong> yazarak bu cihazdaki kasayı sıfırlayabilirsiniz.
                   </div>
                 </div>
-                <input
-                  type="text"
-                  value={emergencyConfirmText}
-                  onChange={(e) => {
-                    setEmergencyConfirmText(e.target.value);
-                    setLoginError("");
-                  }}
-                  placeholder="SIFIRLA"
-                  className="w-full bg-slate-900 border border-rose-500/30 rounded-xl px-3.5 py-2.5 text-sm text-white"
-                />
+                <input type="text" value={emergencyConfirmText} onChange={(e) => { setEmergencyConfirmText(e.target.value); setLoginError(""); }} placeholder="SIFIRLA" className="w-full bg-slate-900 border border-rose-500/30 rounded-xl px-3.5 py-2.5 text-sm text-white" />
                 {loginError && <div className="text-xs text-rose-300 bg-rose-500/15 border border-rose-500/30 rounded-xl px-3 py-2">{loginError}</div>}
                 <button
                   type="button"
@@ -748,39 +685,10 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
               </div>
             </div>
 
-            <input
-              type="password"
-              value={memberResetAuth}
-              onChange={(e) => {
-                setMemberResetAuth(e.target.value);
-                setLoginError("");
-              }}
-              placeholder="Owner şifresi veya Kurtarma Anahtarı"
-              className="w-full bg-slate-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white"
-            />
+            <input type="password" value={memberResetAuth} onChange={(e) => { setMemberResetAuth(e.target.value); setLoginError(""); }} placeholder="Owner şifresi veya Kurtarma Anahtarı" className="w-full bg-slate-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white" />
             <div className="grid grid-cols-2 gap-2.5">
-              <input
-                type="password"
-                maxLength={12}
-                value={memberResetNewPin}
-                onChange={(e) => {
-                  setMemberResetNewPin(e.target.value);
-                  setLoginError("");
-                }}
-                placeholder="Yeni PIN"
-                className="w-full bg-slate-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white tracking-widest"
-              />
-              <input
-                type="password"
-                maxLength={12}
-                value={memberResetConfirmPin}
-                onChange={(e) => {
-                  setMemberResetConfirmPin(e.target.value);
-                  setLoginError("");
-                }}
-                placeholder="PIN (Tekrar)"
-                className="w-full bg-slate-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white tracking-widest"
-              />
+              <input type="password" maxLength={12} value={memberResetNewPin} onChange={(e) => { setMemberResetNewPin(e.target.value); setLoginError(""); }} placeholder="Yeni PIN" className="w-full bg-slate-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white tracking-widest" />
+              <input type="password" maxLength={12} value={memberResetConfirmPin} onChange={(e) => { setMemberResetConfirmPin(e.target.value); setLoginError(""); }} placeholder="PIN (Tekrar)" className="w-full bg-slate-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white tracking-widest" />
             </div>
             {loginError && <div className="text-xs text-rose-300 bg-rose-500/15 border border-rose-500/30 rounded-xl px-3 py-2">{loginError}</div>}
             <button type="submit" className="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 text-sm font-semibold text-white cursor-pointer">
